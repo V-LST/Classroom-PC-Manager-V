@@ -1,0 +1,46 @@
+# Build validation only: no release, tag creation or artifact upload.
+# Signed publication requires a separate explicitly authorized step (docs/GITHUB.md).
+name: Release build validation (no upload)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install NSIS on the build runner
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) {
+            choco install nsis -y --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Validate current NSIS installer build
+        shell: pwsh
+        run: .\installer\windows\build.ps1 -NoInstallTools
+
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deb
+      - name: Build on oldest supported Ubuntu
+        run: cargo build --locked --release -p vimora-teacher -p vimora-student
+      - name: Validate package generation
+        run: |
+          mkdir -p dist
+          cargo deb -p vimora-teacher --no-build --output dist/
+          cargo deb -p vimora-student --no-build --output dist/
+          (cd dist && sha256sum -- *.deb > SHA256SUMS)

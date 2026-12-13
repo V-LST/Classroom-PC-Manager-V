@@ -95,7 +95,7 @@ assets/brand/        необходимые сборке ресурсы офор
 
 ## Лицензирование и происхождение
 
-Проект основан на Vimora. Существующие метаданные Cargo указывают **MIT**; авторство исходников и лицензии сторонних ресурсов должны сохраняться. В текущем дереве отсутствует корневой файл `LICENSE`: перед публичной загрузкой восстановите его из достоверного исходного проекта. Эта страница не заменяет текст лицензии и не назначает нового правообладателя.
+Проект основан на Vimora и распространяется по лицензии [MIT](LICENSE). Уведомление об авторстве: Copyright (c) 2026 VEYMAY. Авторство исходников и лицензии сторонних ресурсов должны сохраняться.
 
 Иконки Lucide используют ISC; шрифты и другие ресурсы сохраняют собственные лицензии. Проверьте комплект уведомлений для всех включённых ресурсов перед распространением.
 
@@ -109,4 +109,4 @@ Build Windows using `installer/windows/build.ps1 -NoInstallTools`; build Ubuntu 
 
 Chat messages support mouse text selection, Ctrl+C and a **Copy message** context action. Logs are stored next to user settings, with the Student system log under `%ProgramData%\Vimora`. Read the [diagnostics guide](docs/DIAGNOSTICS.md) before sharing any logs: do not share settings, pairing files, passwords or private keys.
 
-Use only on computers you are authorized to manage. Real Windows restart behavior and end-to-end streaming performance still require dedicated-machine validation. Source preparation is not release publication. The missing original MIT license file and other [publication prerequisites](docs/GITHUB.md) must be resolved before uploading or distributing the project.
+Use only on computers you are authorized to manage. Real Windows restart behavior and end-to-end streaming performance still require dedicated-machine validation. The project is distributed under the [MIT license](LICENSE); preserve original copyright notices and third-party licenses. Source publication is separate from signed release publication; see the [release prerequisites](docs/GITHUB.md).

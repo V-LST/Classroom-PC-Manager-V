@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Classroom PC manager
+GenericName=Teacher
+GenericName[ru]=Учитель
+Comment=Classroom management
+Comment[ru]=Управление компьютерным классом
+Exec=/opt/vimora/bin/vimora-teacher
+Icon=vimora
+Terminal=false
+Categories=Education;Network;
+StartupWMClass=vimora-teacher

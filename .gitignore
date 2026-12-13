@@ -1,0 +1,48 @@
+# Rust and packaged outputs
+/target/
+/dist/
+
+# Runtime diagnostics and crash/profiling output
+*.log
+*.log.*
+*.log-slot*
+*.dmp
+*.profraw
+*.profdata
+
+# Local environment and editor/tool settings
+.env
+.env.*
+!.env.example
+/.claude/
+/CLAUDE.md
+/.vscode/
+/.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Runtime state, not templates or source JSON
+server.json
+client.json
+service.json
+identity.key
+paired-console
+last-console
+*.vbk
+
+# Private signing material. Public release keys embedded in source stay tracked.
+release.key
+release.key.*
+*.key.BACKUP
+*.pfx
+*.p12
+/.config/
+/vimora-release/
+
+# Local test screenshots/diagnostic bundles (keep public docs and branding images)
+/lesson-*.png
+/diagnostics-*.zip
+/vimora-diagnostics-*/

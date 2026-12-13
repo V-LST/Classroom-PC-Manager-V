@@ -1,0 +1,7 @@
+{
+  "language": "Ru",
+  "favorite_commands": [
+    {"name":"Учебный сайт", "kind":"Website", "value":"https://example.com", "args":"", "toolbar":true, "context_menu":true},
+    {"name":"Проверить версию Windows", "kind":"Cmd", "value":"ver", "args":"", "toolbar":false, "context_menu":true}
+  ]
+}

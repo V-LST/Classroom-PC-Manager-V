@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Classroom PC manager
+Comment=Teacher program (starts at login and keeps running)
+Comment[ru]=Программа учителя (запускается при входе в систему и продолжает работать)
+Exec=/opt/vimora/bin/vimora-teacher
+Icon=vimora
+Terminal=false
+X-GNOME-Autostart-enabled=true
+X-GNOME-Autostart-Phase=Applications

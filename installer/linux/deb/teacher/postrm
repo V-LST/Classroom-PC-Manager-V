@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+    rm -f /usr/local/bin/vimora-teacher /opt/vimora/bin/vimora-server
+fi
+#DEBHELPER#

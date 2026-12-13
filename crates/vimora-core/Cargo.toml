@@ -1,0 +1,28 @@
+[package]
+name = "vimora-core"
+description = "Vimora shared protocol, networking, auth, screen capture and input injection"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+argon2.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+bincode.workspace = true
+tokio.workspace = true
+image.workspace = true
+ed25519-dalek.workspace = true
+sha2.workspace = true
+rand.workspace = true
+if-addrs = "0.15"
+x25519-dalek = "2"
+chacha20poly1305 = "0.10"
+hkdf = "0.12"
+
+[target.'cfg(all(unix, not(target_os = "macos")))'.dependencies]
+x11rb.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
